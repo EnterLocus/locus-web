@@ -107,24 +107,25 @@ describe('Apple Vision Pro detection & native transient-pointer behavior', () =>
   const STEAMVR_WIN_UA =
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
 
-  it('detects Apple Vision Pro Safari conservatively without misclassifying Quest, Desktop, SteamVR, macOS or iPadOS', () => {
+  it('detects Apple Vision Pro Safari (including maxTouchPoints=0) without misclassifying Quest, Desktop, SteamVR, macOS or iPadOS', () => {
     expect(isVisionOSBrowser(EXPLICIT_VISIONOS_UA, 'MacIntel', 5, true)).toBe(true);
     expect(isVisionOSBrowser(AVP_SAFARI_UA, 'MacIntel', 5, true)).toBe(true);
+    // Real visionOS Safari reports maxTouchPoints === 0 while exposing navigator.xr
+    expect(isVisionOSBrowser(AVP_SAFARI_UA, 'MacIntel', 0, true)).toBe(true);
 
-    // iPadOS Safari shares the masked Mac Safari UA & touch points, but lacks navigator.xr
+    // Desktop macOS Safari and iPadOS Safari share the Mac Safari UA, but lack navigator.xr
+    expect(isVisionOSBrowser(AVP_SAFARI_UA, 'MacIntel', 0, false)).toBe(false);
     expect(isVisionOSBrowser(AVP_SAFARI_UA, 'MacIntel', 5, false)).toBe(false);
-    // Desktop macOS Safari has 0 touch points
-    expect(isVisionOSBrowser(AVP_SAFARI_UA, 'MacIntel', 0, true)).toBe(false);
     // Quest, Desktop Chrome, SteamVR Windows must never be classified as AVP
     expect(isVisionOSBrowser(QUEST3_UA, 'Linux x86_64', 5, true)).toBe(false);
     expect(isVisionOSBrowser(DESKTOP_CHROME_MAC_UA, 'MacIntel', 5, true)).toBe(false);
     expect(isVisionOSBrowser(STEAMVR_WIN_UA, 'Win32', 5, true)).toBe(false);
 
-    // Reads navigator globals when arguments are omitted
+    // Reads navigator globals when arguments are omitted (including real AVP maxTouchPoints=0)
     vi.stubGlobal('navigator', {
       userAgent: AVP_SAFARI_UA,
       platform: 'MacIntel',
-      maxTouchPoints: 5,
+      maxTouchPoints: 0,
       xr: {},
     });
     expect(isVisionOSBrowser()).toBe(true);

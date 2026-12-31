@@ -437,13 +437,19 @@ export class SpatialMenu {
     this.pending = true;
   }
 
+  reanchor(): void {
+    if (this.panel.visible && this.pointable) this.anchor();
+  }
+
   private anchor(): void {
     // Don't inherit roll, and keep the panel reachable if invoked while looking up.
     const dir = this.camera.getWorldDirection(this.direction);
-    // Keep the floating dock naturally below eye level while leaving headroom
-    // for the glass sheet directly above it without jumping on expand.
-    const drop = this.mode === 'dismissHint' ? 0.05 : 0.025;
-    const pitch = THREE.MathUtils.clamp(Math.asin(dir.y), -0.42, 0.45) - drop;
+    // The Dock sits near the bottom of the 740px canvas (y = 650, ~15° below panel
+    // center at 1.32 m). Lifting panel center by +0.16 rad (+9.2°) places the Dock at
+    // a comfortable -6° just below eye level and centers the Tutorial card & "Got it"
+    // button right at eye level instead of sinking near the floor.
+    const lift = this.mode === 'dismissHint' ? -0.02 : 0.16;
+    const pitch = THREE.MathUtils.clamp(Math.asin(dir.y), -0.42, 0.35) + lift;
     this.panel.rotation.set(pitch, Math.atan2(-dir.x, -dir.z), 0, 'YXZ');
     this.camera.getWorldPosition(this.panel.position);
     // Anchor at 1.32 m (~13% more angular pixels per glyph on Quest while staying
@@ -714,11 +720,15 @@ export class SpatialMenu {
       const b = this.actions[i];
       if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return i;
     }
-    // Slight forgiveness for hand/gaze pinches near compact pill edges inside the
-    // dock or sheet body (keeping the 24px Sheet-to-Dock gap strictly inert).
-    const snapRadius =
-      this.mode === 'bar'
-        ? 8
+    // Forgiving edge snap for hand/gaze pinches inside the dock, onboarding card,
+    // or sheet body (keeping the 24px Sheet-to-Dock gap strictly inert).
+    const onTutorialCard =
+      (this.mode === 'bar' && this.onboardingBounds !== null && containsRect(this.onboardingBounds, x, y)) ||
+      (this.mode === 'menu' && this.activeTab === 'help' && containsRect(this.sheetBounds, x, y));
+    const snapRadius = onTutorialCard
+      ? 18
+      : this.mode === 'bar'
+        ? 10
         : this.mode === 'menu' &&
             (this.overlay === 'steps'
               ? containsRect(LAYOUT.steps, x, y)
@@ -1463,31 +1473,31 @@ export class SpatialMenu {
       drawKeyRow(rightX, y + 236, 'Lift / Lower', 'Pinch & lift or lower to fly');
     }
 
-    // Bottom divider + footer note + Got it / Done ack button
+    // Bottom divider + footer note + generous Got it ack button (easy to pinch on AVP)
     c.save();
     c.fillStyle = COLORS.hairline;
-    c.fillRect(x + padX, y + h - 66, w - padX * 2, 1);
+    c.fillRect(x + padX, y + h - 72, w - padX * 2, 1);
     c.restore();
 
-    drawText(c, t('View anytime via ? on the bar'), leftX, y + h - 34, {
+    drawText(c, t('View anytime via ? on the bar'), leftX, y + h - 36, {
       size: 14,
       weight: 500,
       color: COLORS.muted,
       align: 'left',
-      maxWidth: 560,
+      maxWidth: 520,
     });
 
-    const btnW = 136;
-    const btnH = 42;
+    const btnW = 180;
+    const btnH = 52;
     const btnX = x + w - padX - btnW;
-    const btnY = y + h - 55;
+    const btnY = y + h - 62;
     const hover = this.register(btnX, btnY, btnW, btnH, () => this.acknowledgeOnboarding(), 'Got it');
     drawPill(c, btnX, btnY, btnW, btnH, btnH / 2, { active: true, hover });
     drawText(c, t('Got it'), btnX + btnW / 2, btnY + btnH / 2, {
-      size: 15.5,
+      size: 17,
       weight: 650,
       color: COLORS.accentBright,
-      maxWidth: btnW - 20,
+      maxWidth: btnW - 24,
     });
 
     return true;

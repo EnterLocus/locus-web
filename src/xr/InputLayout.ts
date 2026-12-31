@@ -5,15 +5,15 @@ export const rayCount = 5;
 /**
  * Conservative detector for Apple Vision Pro Safari (visionOS WebXR).
  * visionOS Safari masks its UA as desktop macOS Safari (`Macintosh; Intel Mac OS X`
- * with `AppleWebKit` + `Safari`), while exposing `navigator.xr` and multi-touch
- * (`maxTouchPoints >= 2`), or explicitly naming `VisionOS` / `Apple Vision`.
- * Quest, Android, Desktop Chrome/Firefox/Edge, SteamVR, macOS Safari and iPadOS
- * Safari (no `navigator.xr`) are never classified as AVP.
+ * with `AppleWebKit` + `Safari`) and reports `maxTouchPoints === 0` (not iPad touch),
+ * while exposing `navigator.xr`. Desktop macOS Safari and iPadOS Safari do NOT expose
+ * `navigator.xr`, and Quest, Android, Desktop Chrome/Firefox/Edge and SteamVR are
+ * excluded by UA.
  */
 export function isVisionOSBrowser(
   ua?: string,
   platform?: string,
-  maxTouchPoints?: number,
+  _maxTouchPoints?: number,
   hasXR?: boolean,
 ): boolean {
   const nav = typeof navigator !== 'undefined' ? navigator : undefined;
@@ -24,11 +24,10 @@ export function isVisionOSBrowser(
   }
   if (/\bVisionOS\b|Apple\s*Vision/i.test(agent)) return true;
   const plat = platform ?? nav?.platform ?? '';
-  const touches = maxTouchPoints ?? nav?.maxTouchPoints ?? 0;
   const xrPresent = hasXR ?? Boolean(nav && 'xr' in nav && (nav as Navigator & { xr?: unknown }).xr);
   const isSafari = /AppleWebKit/i.test(agent) && /Safari/i.test(agent);
   const isMacLike = /Macintosh|Mac OS X/i.test(agent) || plat === 'MacIntel';
-  return isSafari && isMacLike && touches >= 2 && xrPresent;
+  return isSafari && isMacLike && xrPresent;
 }
 
 export function controllerPad(src?: XRInputSource): Gamepad | null {

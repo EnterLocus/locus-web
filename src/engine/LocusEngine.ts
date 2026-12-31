@@ -108,6 +108,9 @@ export class LocusEngine {
   private readonly pinch = new PinchGlide();
   private alignHead = false;
   private alignFacing = false;
+  private alignWait = 0;
+  private alignSettle = 0;
+  private alignedLocalY = NaN;
   private rebase: { x: number; y: number; z: number; yaw: number } | null = null;
   private visualFloor = 0;
   private departureY = 0;
@@ -995,7 +998,12 @@ export class LocusEngine {
       if (!pose) return;
       if (active) {
         // Start along the direction chosen on the desktop. Never pitch or
-        // roll the world to match the desktop framing.
+        // roll the world to match the desktop framing, and never re-enter
+        // below the room floor if a prior glide drifted downward.
+        if (this.state.position && this.state.position[1] < pose.floorY - 0.15) {
+          this.state.position = null;
+          this.state.flying = false;
+        }
         this.alignFacing = true;
       } else if (!this.alignHead && !this.alignFacing) {
         const angle = pose.yawRadians - this.xrRig.rotation.y - this.head.heading;
@@ -1513,9 +1521,12 @@ export class LocusEngine {
     this.visualFloor = this.feet.y;
     if (this.xrManager.isActive()) {
       this.alignHead = true;
-      this.rigOffset.set(0, 0, 0);
-      this.xrRig.position.copy(this.feet);
-      if (this.xrManager.getReferenceSpaceType() === 'local') this.xrRig.position.y += pose.eyeY - pose.floorY;
+      this.alignWait = 0;
+      this.alignSettle = 0;
+      this.alignedLocalY = NaN;
+      const eye = pose.eyeY - pose.floorY;
+      this.rigOffset.set(0, this.xrManager.getReferenceSpaceType() === 'local' ? eye : 0, 0);
+      this.xrRig.position.copy(this.feet).add(this.rigOffset);
       this.xrRig.rotation.set(0, pose.yawRadians + this.xrManager.getSnapYawOffset(), 0);
       this.camera.position.set(0, 0, 0);
       this.camera.rotation.set(0, 0, 0);
@@ -1524,6 +1535,8 @@ export class LocusEngine {
     }
 
     this.alignHead = this.alignFacing = false;
+    this.alignWait = this.alignSettle = 0;
+    this.alignedLocalY = NaN;
     this.xrRig.position.set(0, 0, 0);
     this.xrRig.rotation.set(0, 0, 0);
 
@@ -1572,7 +1585,7 @@ export class LocusEngine {
     }
     if (xr) {
       this.xrRig.position.copy(this.feet).add(this.rigOffset);
-      this.xrRig.position.y = this.visualFloor + (this.xrManager.getReferenceSpaceType() === 'local' ? eye + this.rigOffset.y : 0);
+      this.xrRig.position.y = this.visualFloor + this.rigOffset.y;
     }
   }
 
@@ -1607,9 +1620,11 @@ export class LocusEngine {
         this.xrManager.resetSnapYaw(p.yaw - this.currentSeatPose.yawRadians - this.head.heading);
         this.xrRig.rotation.y = this.currentSeatPose.yawRadians + this.xrManager.getSnapYawOffset();
         this.rigOffset.set(p.x, p.y, p.z).sub(this.displacement.copy(local).applyQuaternion(this.xrRig.quaternion));
-        // A real floor continues to define standing height. In seated
-        // (local) space the runtime may reset the vertical origin too.
-        if (this.xrManager.getReferenceSpaceType() !== 'local') this.rigOffset.y = 0;
+        // A real floor continues to define standing height on Quest. On visionOS or
+        // seated (`local`) space the runtime may reset the vertical origin too.
+        if (this.xrManager.getReferenceSpaceType() !== 'local' && local.y >= 0.75 && !isVisionOSBrowser()) {
+          this.rigOffset.y = 0;
+        }
         this.rebase = null;
       }
       if (this.alignFacing && this.currentSeatPose) {
@@ -1621,10 +1636,52 @@ export class LocusEngine {
       const startYaw = this.xrRig.rotation.y + this.head.heading;
       this.xrManager.pollInput(delta, this.currentSeatPose?.yawRadians ?? 0, this.xrRig,
         this.head.elevation);
+      let poseJumped = false;
       if (this.alignHead) {
         this.trackedHead.copy(local).applyQuaternion(this.xrRig.quaternion);
-        this.rigOffset.set(-this.trackedHead.x, 0, -this.trackedHead.z);
-        this.alignHead = false;
+        const seatEye = this.currentSeatPose ? this.currentSeatPose.eyeY - this.currentSeatPose.floorY : 1.25;
+        // VisionOS Safari can deliver an uninitialized (0, 0, 0) eye pose on the
+        // first frame(s) of `local-floor` before floor tracking settles to ~1.2–1.6 m.
+        // Wait up to 0.35 s for a real non-zero floor height before locking rigOffset.y
+        // and anchoring SpatialMenu so we never double-add seatEye on top of local.y.
+        // While waiting at local.y≈0, keep rigOffset.y = seatEye so the user starts at
+        // eye height rather than flashing on the floor.
+        const waitingForFloorPose =
+          this.xrManager.getReferenceSpaceType() === 'local-floor' &&
+          Math.abs(local.y) < 0.05 &&
+          this.alignWait < 0.35;
+        if (waitingForFloorPose) {
+          this.alignWait += delta;
+          this.rigOffset.set(-this.trackedHead.x, seatEye, -this.trackedHead.z);
+        } else {
+          const alignVertical =
+            this.xrManager.getReferenceSpaceType() === 'local' ||
+            local.y < 0.75 ||
+            (isVisionOSBrowser() && !this.state.position);
+          const rigY = alignVertical ? seatEye - local.y : 0;
+          this.rigOffset.set(-this.trackedHead.x, rigY, -this.trackedHead.z);
+          this.alignedLocalY = local.y;
+          this.alignSettle = 3.0;
+          this.alignHead = false;
+        }
+      } else if (this.alignSettle > 0) {
+        this.alignSettle = Math.max(0, this.alignSettle - delta);
+        // Catch any delayed ARKit floor-origin discontinuity (e.g. 0 -> 1.4 m) during
+        // the first 3 s after session start and re-sync eye height + floating UI.
+        if (
+          Number.isFinite(this.alignedLocalY) &&
+          Math.abs(local.y - this.alignedLocalY) > 0.25 &&
+          !this.state.flying
+        ) {
+          const seatEye = this.currentSeatPose ? this.currentSeatPose.eyeY - this.currentSeatPose.floorY : 1.25;
+          const alignVertical =
+            this.xrManager.getReferenceSpaceType() === 'local' ||
+            local.y < 0.75 ||
+            (isVisionOSBrowser() && !this.state.position);
+          this.rigOffset.y = alignVertical ? seatEye - local.y : 0;
+          this.alignedLocalY = local.y;
+          poseJumped = true;
+        }
       }
       if (this.spatialMenu?.open) this.pinch.release(false);
       const handTurn = this.pinch.takeTurn();
@@ -1632,8 +1689,9 @@ export class LocusEngine {
       this.navigate(delta, true, startYaw);
       this.xrRig.updateMatrixWorld(true);
       this.renderer.xr.updateCamera(this.camera);
+      if (poseJumped) this.spatialMenu?.reanchor();
       if(this.spatialMenu?.aiming && this.field) this.spatialMenu.target.update(this.field,this.camera);
-      this.spatialMenu?.update(delta);
+      if (!this.alignHead) this.spatialMenu?.update(delta);
       this.spatialMenu?.syncQuadLayer(this.xrRig, this.renderer.xr.getFrame?.());
     } else {
       this.navigation.read();
