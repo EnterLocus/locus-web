@@ -1,0 +1,63 @@
+{
+  "Locus bathymetry": {
+    "shore-bed.png": "c5e806983e3736ce5dd164f9ed9faf4bad6708066caa160e04cf54fd4b58daa7"
+  },
+  "Locus humus with Poly Haven CC0": {
+    "textures/tex_coastal_floor_albedo.jpg": "8c37e065e06465575f2bb439f621100786b8aa018522dd58c30913fec9145635",
+    "textures/tex_coastal_floor_normal.png": "19579e5a260b728c109897bfce3854d0ef18f4580410d45be2086a2cac0d98e2",
+    "textures/tex_forest_upland_baked_albedo.jpg": "4838964f01bd7b548501594b45d75513e451e7f484bb294e5762f07346da644b"
+  },
+  "Locus sand and grass": {
+    "textures/tex_grass_berm_detail_albedo.jpg": "74f4e1642cee1afd36403743d95a7f6a91681598c7e8780fe4c37c1b231b1585",
+    "textures/tex_grass_berm_detail_normal.png": "eed5ebba1fcf2fef8842d1d514fe3f3a5fc3cf6ee4d7c1ca449866f15942e13f",
+    "textures/tex_grass_edge_detail_albedo.jpg": "4650b8b797d050bbd74041fb842ac96bce9993ad35a1ab12720bdd15d33441c8",
+    "textures/tex_grass_edge_detail_normal.png": "040bc35a8a8ed80e7d933ae7f8bd755ded098f2c03e9191cc761859a2138fce5",
+    "textures/tex_gravel_albedo.jpg": "65eb7fdf20a50157818ab012d395c131755ef32015f5eb88af8837bf57ce1972",
+    "textures/tex_gravel_normal.png": "1dcee666002ce8a3cd671b9074971a13f42a397886a7ce77f44e5f83a18edd67",
+    "textures/tex_gravel_strip_albedo.jpg": "1ab8418d6569ae319bbb405372aeeda419e55bc7a2326c5cee1d81866660b6d2",
+    "textures/tex_gravel_strip_normal.png": "fe279dd0d6604727656e25ff5974f4c220c21bae186f4942b1b52c5092308eeb"
+  },
+  "Locus sky": {
+    "lighting-ibl.jpg": "caf10f9a6aa009c7a8da3a7747f02a9f01aeb4e25a7d0eae931dbe931fa4bc2d",
+    "panorama-night.jpg": "05b3d9508ec6e95119a4983528e6bf7befd73732f91f5d5f651a869ac47af6d8",
+    "panorama-night.ktx": "f54b48e2b02bb9a896164ea19affd0824eaf5719b28eaee3243d216dbb8c4799",
+    "panorama.jpg": "cc8ad65b7d37ab59515635b2051087c1e756e7c6646586ee91f03a39ade59ba3",
+    "panorama.ktx": "dd02d9f149e68ef04f5c5268dada87a47cdab5aa622796c6ad90d98f9943b5dd",
+    "sky-mask.png": "a11e4aa40bef6901c737590ecfdfccc3eb28606f1a3a77ad7449515c82c36dcd"
+  },
+  "Locus terrain fades": {
+    "textures/tex_forest_blend_opacity.png": "02d3312d3839426f29103bfa959a4127cdd80f82901dea1f8986484b77b924b8",
+    "textures/tex_grass_blend_opacity.png": "4705412b82fb687d84b9bc76993d88b470db5d04518827f339d4e17dee92c31e",
+    "textures/tex_gravel_blend_opacity.png": "2643346a9fe3568379fb80629f04c2a83df32dea178cc2088188d35121b51e9f"
+  },
+  "Locus woodland": {
+    "textures/mat_coastal_snag_bark-albedo.jpg": "aadcc8fdfe1305bf42e2f77797b7449cd223398ec12fa8893b1d98aea98725b7",
+    "textures/mat_coastal_snag_bark-normal.png": "7997f3340b0b2b83bc8b74e7402f43627f64097c8674c85773b26253b6476eda",
+    "textures/mat_cutout_standee_foothill_mid-albedo-rgba.png": "1f20a6d51fdf2f6c7b8dcc4629072a080027df91a8efac8ec1956e26374a181e",
+    "textures/mat_cutout_standee_foothill_near-albedo-rgba.png": "52af1889134845c40978399a56620e771606362ee68218d90c70f780fd4144c8",
+    "textures/mat_cutout_standee_foothill_outer-albedo-rgba.png": "a2819f6f39013c5e8d922f1eaee8585d4fbb7c06b62783793a9aad9b3e1b7fef",
+    "textures/mat_cutout_standee_skybox_ridge-albedo-rgba.png": "7df82afa627a17c57b1931183f070a77bb46c682503c7065fffe337656bf9a20",
+    "textures/wood_alder_leaves.png": "e683f9c95484a3b21c34553461a2122150051aa6769b7b0169c72da2a37cbcab",
+    "textures/wood_bark.jpg": "b27d44b550ced1ed42294a2f80b60d7ad8650e32b71804a333792f9d6161571a",
+    "textures/wood_berry.png": "d1c61eae5ddf61a4d651e40e9713e083b86dbd802f768723ccb906e8df2333f7",
+    "textures/wood_fern.png": "bd2abeb431118ec3b3b30f2ba40855376cfbc66a33312ba85901a3ae425d1f38",
+    "textures/wood_grass.png": "e82bf59b4b3099136a6c7f6164ce4ef2577667ad85d6f8cf68316355d8e46d85",
+    "textures/wood_log_cushion.png": "41f5497be64cb582a1e32b8a1fe6945f4d947f29d31704b7e2c916ee7c47cf37",
+    "textures/wood_log_cushion_n.png": "fab6372167c71b896945595a7a011d4425334ac195a1900a968128ef7fb90936",
+    "textures/wood_log_fibre.jpg": "2ab172149db980e2d09f0571a8af28fb63aa927250db2e4a7a2b302962f91914",
+    "textures/wood_log_fibre_n.png": "6b70b73504f724f08e7ce7d7042bb3cee64d9b57977b62566596f86852c3c5f0",
+    "textures/wood_log_peat.jpg": "e1be02970d4ba4acdee091bf1f2ace1541b401c1b994bac51cac39f9168668d1",
+    "textures/wood_log_peat_n.png": "670d7bd448b47e6f7d4a49bc4cf6b5e5b02c653d582e179d2001de7054be5834",
+    "textures/wood_log_pith.jpg": "973295f0bd50b5dc8c606a9a57f3ba51b6dcd5b372bd04fbbae7e14c589ba068",
+    "textures/wood_log_pith_n.png": "8a2e7664f99bec8ff5902d885ecc1758146a699510eeef69e350e17873ba7cca",
+    "textures/wood_needles.png": "a91ad5b0cf018733864eb676c3b04d856b358f28d994c2dcf74c50326d7fde9c",
+    "textures/wood_silver.jpg": "98244f88242419335076dd3b0acadb3507e1012d0a2abee50d74cf9dd75ed02d",
+    "textures/wood_sorrel.png": "a0512653dc841b479e449481928d2f027d93490c2238f6f9028c6a051920a97a",
+    "textures/wood_stone_cushion.png": "41f5497be64cb582a1e32b8a1fe6945f4d947f29d31704b7e2c916ee7c47cf37",
+    "textures/wood_stone_cushion_n.png": "fab6372167c71b896945595a7a011d4425334ac195a1900a968128ef7fb90936",
+    "textures/wood_stone_granite.jpg": "1221e4eef0102acdba11017b06087970b873fb1b0afe142ca7ab3ec9531831f8",
+    "textures/wood_stone_granite_n.png": "8dd62ea04cbcab1f956689a17f451bb6634892b5a93a5abf8e860cd751c384a9",
+    "textures/wood_talus_granite.jpg": "375449e3644358fb4c0c507f9d92f1b134372ae1f804e001036c54d3f9aaf636",
+    "textures/wood_talus_granite_n.png": "43bbf4a61c584aeb5edfba3853cd0a3e1eb4b2ef61d43319ed8ed0d294cf1ba0"
+  }
+}

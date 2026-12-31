@@ -1,0 +1,32 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.vite/
+
+# Local asset cache and generated static CDN bundles (never commit binary packages or converted assets)
+.cache/
+public/cdn/
+cdn-dist/
+r2-cdn/
+.tmp/
+scratch/
+*.locusplace
+*.usdz
+*.glb
+*.ktx
+*.ktx2
+
+# Test & preview artifacts
+playwright-report/
+test-results/
+coverage/
+
+# OS & editor
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+__pycache__/
+public/places/

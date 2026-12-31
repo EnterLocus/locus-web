@@ -1,0 +1,11 @@
+/cdn/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+
+/cdn/catalog.json
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+
+/cdn/attributions.json
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *

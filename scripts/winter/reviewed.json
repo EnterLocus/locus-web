@@ -1,0 +1,65 @@
+{
+  "contentHash": "8c4b14068ac5ed0038f8093c564b21c1bd7be57c1b2bdb291af939f1c2dea145",
+  "identity": "destination.snowy-alpine-ridge-web",
+  "version": "1.1.6",
+  "inputsSHA256": "d0136170386a859c6289ec255d47f7089f45eb90dfae6d6e0163dc57c0118cd3",
+  "packageSHA256": "79918096bfaf50b6573cdc7ffd4216ab040c62a2d356d8299b30651f1d6283fe",
+  "packageFiles": {
+    "catalog/destinations/destination.snowy-alpine-ridge-web/alpine-breeze.wav": "05754b25a148c5deb3b24d6595cdfe9ba0ab9f91bf5b8f95250c3065b9f29ef1",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/destination.json": "84de4c877897447c97c50655840bceab8b54a646c94afee03e3d2366223e3685",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/lighting-ibl.jpg": "3769ebba8ff44b62b32c94f01ab2fdd82ea37a457e29b8c213f0b097f760dacd",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/midground.usdz": "fdb52f205490eb46737adfaef17a02f5a09940e50c3b72737b0f275025ea297b",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/panorama-night.jpg": "45486784ef511f1002dfb26b9ddc1cc1c77a5bc46ed5619c0fa63dd10c98a861",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/panorama-night.ktx": "d02f4cde7460c6a6e4f29621f5b4958c2a21d26e13b385e6b442ce9a18da1f17",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/panorama.jpg": "4cc1bdea681dfb829d66c2db317c079b77f11d8df1dde2d3336311eb60c95501",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/panorama.ktx": "4eb94910332c876fbfe349ef97ac4321a3facf7d1cacb6330c784794b4ff42e6",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/pine-gust-a.wav": "898b8bb38e07a699cc27a08c5456c92984f93e204a0df10381931fabb4fc36f6",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/pine-gust-b.wav": "919b721a00c00671c1a65caa2eef8e2259cf66848735a431ad31be4a20c295fb",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/pine-needle-rustle.wav": "534e96df0f6e8cd2d727166d9862ceb7ba2c61bbabf9c4fed5a287d1a97984a1",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/provenance.json": "42b91016ae1d41212f37ad809c0eb4fdae4e3bd1d293fe39cb03479120f7deb3",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/sky-mask.png": "9ef567c5d01cc9d59c24dbdfa490deadfcd10c4a1203896da9f474cb514d32d5",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/sun-disc-mask.png": "f22f78b7022684dc82ef9c2673474370bab1f6bab062e7daf400f513424a114c",
+    "catalog/destinations/destination.snowy-alpine-ridge-web/thumbnail.jpg": "8f25963426d102b830019746556b1fd49a35968c424cf382d5501d22a62ffdca"
+  },
+  "inventory": {
+    "usdzMembers": {
+      "midground.usdc": "44ecaf02bceacffce7850124f8b7f43036ec005a80ce53745939daff0aba6453",
+      "textures/mat_cutout_standee_alpineridge_mid_east-albedo-rgba.png": "06bbee6ec4aef62bb825de2bc5f4275f930861bdb343bac4b7cd8a0cdb382369",
+      "textures/mat_cutout_standee_alpineridge_mid_west-albedo-rgba.png": "bd706877a253d88ecb3ab5eb136393cbe19116c0e03bfe1645aa549d312becc5",
+      "textures/mat_cutout_standee_alpineridge_near_east-albedo-rgba.png": "aecc3629b6f181399e186fc74e10fbf836f972db3aaefa2903e561d0aa527a69",
+      "textures/mat_cutout_standee_alpineridge_near_west-albedo-rgba.png": "e0df919c091a5e33994363a00a078b01edc3bd79a8b06c0df74bf86d2db3524a",
+      "textures/mat_cutout_standee_alpineridge_outer_east-albedo-rgba.png": "97191fa60ff3836482dbecc0f043c143dcdcaa8dedc78648d9568847b44575df",
+      "textures/mat_cutout_standee_alpineridge_outer_west-albedo-rgba.png": "3bf1b4433e685abcaed795b982c882891e07bd7cca3770d62d71f347d0421010",
+      "textures/tex_cast_shadow_albedo.jpg": "93d004735ebb0b557444c1f8e7cd7674907b06af559c1dc17c4f86572f4176c7",
+      "textures/tex_cast_shadow_opacity.png": "0983df8c3b59b80d5bb654cbf0ed2bedd352360d1f3aa561c935e7eddd5aafc3",
+      "textures/tex_snow_alpine_albedo.jpg": "56e3b34cd1aa823cb62f38b3267b360159cb532213c69c974580eddab2e4e349",
+      "textures/tex_snow_alpine_normal.png": "47cccf07249ade120877a61c3b65c87822199ae2b9499ed35b6e842406dd5728",
+      "textures/wood_bark.jpg": "78cbdcd4a15753c9886e484f4b6df77b938b4b7d64718d5eae5ebdbb2233f287",
+      "textures/wood_ledge.jpg": "44b3d270203ac8a0853cc89a4c49b5f13ccf1b164d42de3fa932f9d99029af95",
+      "textures/wood_needles.png": "0b69313dba9ec02c80810d2e3870c5bbf8c3e457a1170963bed38d43958118bf",
+      "textures/wood_stone_granite.jpg": "86fc3e678354f90024d5f17056738a4557281989de16bdb95a87d05c596b0608"
+    }
+  },
+  "entryHashes": {
+    "attribution.json": "899b440d0e8cd5ffc825277801f399953ce99c5512cff378530a72130755c136",
+    "support.json": "586715c9679740a3fc8d4a4e282a6d62cbb6aa39fa6c956c7259c2e45e492860",
+    "view.json": "b34995f8c5f4a9410b44cfb411acd1e38521a6ce5a2ea77fadbe3d0ee9976f54"
+  },
+  "webHashes": {
+    "assets/view-snowy-alpine-ridge-ibl.e7aaa5d427.webp": "e7aaa5d427d483261c1b99a3237c1308f1ea607f8a267e21406acc49ae65691f",
+    "assets/view-snowy-alpine-ridge-midground-gzip-0.2c26e2b2fd.bin": "2c26e2b2fd9c8deb55f2a1641bce91265f8a7e693ba5d887b9772ea7c739a3c6",
+    "assets/view-snowy-alpine-ridge-midground-gzip-1.bfcd45f8b4.bin": "bfcd45f8b46b245c62ae2b2bc71828f8a075960df0fe7f5686e54ddb4761916a",
+    "assets/view-snowy-alpine-ridge-midground-gzip-2.13c690476f.bin": "13c690476f344493fb3a1c7b2fe96edf97926a7c7f5f3f4971677caa1d0199ef",
+    "assets/view-snowy-alpine-ridge-midground-gzip-3.0ba329f453.bin": "0ba329f453558ada66ede72f8b77f61d499758def1b08736f503a7b5877ea8b2",
+    "assets/view-snowy-alpine-ridge-midground.5f5f665638.glb": "5f5f66563822575c1409c21a7523649076f8957b4166c05ade862e9233b8c464",
+    "assets/view-snowy-alpine-ridge-pano-4k.e3044c381a.webp": "e3044c381a924df23246f9c73d6477235731f8d19d60605ab8b55c20e1bb0f6d",
+    "assets/view-snowy-alpine-ridge-pano-8k.26795a90a0.webp": "26795a90a0cb128387594e20be8e169460be71102be8496225b64d44ed28c9fe",
+    "assets/view-snowy-alpine-ridge-pano-night.2d253a0e34.webp": "2d253a0e347924af811bec8a86480c4bc1b98aec66532d5c93215db98d2bf829",
+    "assets/view-snowy-alpine-ridge-skyline.1de1445e21.bin": "1de1445e21bd317bf875035965c501a102bfd6633d5ae7c23bfa257960bbbc2d",
+    "assets/view-snowy-alpine-ridge-snd-breeze-alpine-breeze.a3277a6548.m4a": "a3277a654899c41a3b4a4358f6d72ebc636e91cfc07a192e45b2fea07502f91e",
+    "assets/view-snowy-alpine-ridge-snd-coniferGusts-pine-gust-a.19bbfa5ab6.m4a": "19bbfa5ab6748fa94c9bac48cfda472439d776dcf764fd7f84c6ec17cda6fce9",
+    "assets/view-snowy-alpine-ridge-snd-coniferGusts-pine-gust-b.41af1668c9.m4a": "41af1668c940786863746f1ba07fa6b9236c5729b2eb7a9ca52e6369a69a0cb5",
+    "assets/view-snowy-alpine-ridge-snd-pineRustle-pine-needle-rustle.8ba3a5ac80.m4a": "8ba3a5ac80e0a53d044b5a3fe8766e38bc74ceaf2ddfb5369c7a29fd534e216f",
+    "assets/view-snowy-alpine-ridge-thumb.a9117cf4b3.webp": "a9117cf4b3bdeb7f67822fb7ed0753b94705ad459516aac42e414326589f295f"
+  }
+}

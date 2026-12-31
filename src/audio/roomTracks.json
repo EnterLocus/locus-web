@@ -1,0 +1,80 @@
+{
+  "tracks": [
+    {
+      "room": "space.cloud-fan-pavilion",
+      "title": "Above the Clouds",
+      "gain": 0.7,
+      "path": "catalog/spaces/space.cloud-fan-pavilion/above-the-clouds.m4a",
+      "sha256": "c7bc0a638c9109896064bce533527d496d10ea7153b301a44c826ce681b4d98d",
+      "bytes": 35630393
+    },
+    {
+      "room": "space.cloud-garden-cabin",
+      "title": "Fern Terrace",
+      "gain": 0.3,
+      "path": "catalog/spaces/space.cloud-garden-cabin/fern-terrace.m4a",
+      "sha256": "dd4139554abf2864fbf6d84106604930697bcd825a23bf5b8d43be24af361488",
+      "bytes": 11411066
+    },
+    {
+      "room": "space.hilltop-villa",
+      "title": "Villa Afternoon",
+      "gain": 0.3,
+      "path": "catalog/spaces/space.hilltop-villa/villa-afternoon.m4a",
+      "sha256": "29e79b415fe98a864c01260033aa84ad99d1bfe39cf3e10131a986cc8cd9cc7b",
+      "bytes": 109700609
+    },
+    {
+      "room": "space.lakeside-cabin",
+      "title": "Cabin Music",
+      "gain": 0.3,
+      "path": "catalog/spaces/space.lakeside-cabin/cabin-music.m4a",
+      "sha256": "0ec657a3e7c4e80e30d9614a1f27bdffe7a8f83e0b24681df7755471c213a3a2",
+      "bytes": 28347393
+    },
+    {
+      "room": "space.mediterranean-loggia",
+      "title": "Loggia Afternoon",
+      "gain": 0.7,
+      "path": "catalog/spaces/space.mediterranean-loggia/loggia-afternoon.m4a",
+      "sha256": "663fb4d7ca326c47421c0c1b0a52ee189778f7b9fed8e4e77889b4d0bc35d67e",
+      "bytes": 53179377
+    },
+    {
+      "room": "space.ocean-line-car",
+      "title": "Window on the Sea",
+      "gain": 0.3,
+      "path": "catalog/spaces/space.ocean-line-car/window-on-the-sea.m4a",
+      "sha256": "57ebe0f99a87786946118bda66d75e6b3177280f272aff67240873228be9c1ee",
+      "bytes": 104823615
+    },
+    {
+      "room": "space.sunlit-cafe",
+      "title": "Soft Café Jazz",
+      "gain": 0.3,
+      "path": "catalog/spaces/space.sunlit-cafe/cafe-soft-jazz.m4a",
+      "sha256": "52cf4393a330688b0237c7c2c996148734be6c7d0140e5ec4404c0967bd93e48",
+      "bytes": 72356464
+    },
+    {
+      "room": "space.tidal-veranda",
+      "title": "Veranda Music",
+      "gain": 0.3,
+      "path": "catalog/spaces/space.tidal-veranda/veranda-music.m4a",
+      "sha256": "f68498a94aae7c158c63963d97f52e3c90014eb408105fbfc57e346be9e5aa12",
+      "bytes": 41202887
+    },
+    {
+      "room": "space.winter-garden-breeze",
+      "title": "Glasshouse",
+      "gain": 0.7,
+      "path": "catalog/spaces/space.winter-garden-breeze/glasshouse.m4a",
+      "sha256": "e24ca661f996340b249fde1fa7fbbe9c1fa06e9dd3a58802e1ab19be412b9adf",
+      "bytes": 50567762
+    }
+  ],
+  "bundle": {
+    "sha256": "41602087bfb909d2a172e1ac1d8038855d4162e2c1b9f3530b1d85fcd55f6ada",
+    "bytes": 84556234
+  }
+}

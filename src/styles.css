@@ -1,0 +1,1738 @@
+:root {
+  --bg: #090c11;
+  --surface: rgba(16, 19, 24, 0.72);
+  --surface-strong: rgba(18, 21, 27, 0.9);
+  --surface-hover: rgba(255, 255, 255, 0.11);
+  --border: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.26);
+  --text: rgba(248, 249, 251, 0.96);
+  --text-muted: rgba(214, 220, 229, 0.68);
+  --accent: #f3c882;
+  --accent-bg: rgba(243, 200, 130, 0.16);
+  --radius-pill: 999px;
+  --radius-panel: 20px;
+  --radius-card: 12px;
+  --blur: blur(22px) saturate(140%);
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  position: relative;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* On iOS a sustained touch can select the nearest label even when the
+   thumb is over an arrow. Keep normal link actions in panels and credits. */
+.locus-dock, .walk-pad, .locus-dock button, .walk-pad button {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.locus-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.locus-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+/* Focus accessibility */
+:is(
+    .locus-brand-btn,
+    .locus-dock-btn,
+    .locus-icon-btn,
+    .locus-close-btn,
+    .locus-card,
+    .locus-choice-pill,
+    .locus-mini-pill,
+    .locus-switch,
+    .locus-slider,
+    .locus-search,
+    .locus-license-tag,
+    .locus-credit-link,
+    .locus-inline-link
+  ):focus:not(:focus-visible) {
+  outline: none;
+}
+
+:is(
+    .locus-brand-btn,
+    .locus-dock-btn,
+    .locus-icon-btn,
+    .locus-close-btn,
+    .locus-card,
+    .locus-choice-pill,
+    .locus-mini-pill,
+    .locus-switch,
+    .locus-slider,
+    .locus-search,
+    .locus-license-tag,
+    .locus-credit-link,
+    .locus-inline-link
+  ):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Floating HUD (above desktop/landscape panel backdrop so dock & topbar remain directly clickable) */
+.locus-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  transition: opacity 0.45s ease;
+}
+
+.locus-hud.is-idle {
+  opacity: 0.45;
+}
+
+.locus-hud.is-idle:hover {
+  opacity: 1;
+}
+
+.locus-hud.is-xr-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.locus-topbar {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: max(18px, env(safe-area-inset-left));
+  right: max(18px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.locus-brand-btn {
+  pointer-events: auto;
+  appearance: none;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 5px 13px 5px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.locus-brand-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.locus-brand-btn:active {
+  transform: scale(0.97);
+}
+
+.locus-brand-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.locus-brand-name {
+  line-height: 1;
+}
+
+.locus-title-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  max-width: calc(100vw - 88px);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.locus-title-room,
+.locus-title-view {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.locus-title-room {
+  flex: 0 1 auto;
+}
+
+.locus-title-dot {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.locus-title-view {
+  color: var(--text-muted);
+  font-weight: 450;
+  flex: 0 2 auto;
+}
+
+.locus-icon-btn {
+  pointer-events: auto;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.locus-icon-btn:hover {
+  background: linear-gradient(var(--surface-hover), var(--surface-hover)), var(--surface-strong);
+  border-color: var(--border-strong);
+}
+
+.locus-icon-btn.is-active {
+  background: linear-gradient(var(--accent-bg), var(--accent-bg)), var(--surface-strong);
+  border-color: rgba(243, 200, 130, 0.55);
+  color: var(--accent);
+}
+
+.locus-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Bottom Floating Dock */
+.locus-dock {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
+  max-width: calc(100vw - 24px);
+}
+
+.locus-dock-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.locus-dock-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.locus-dock-btn:hover {
+  background: var(--surface-hover);
+}
+
+.locus-dock-btn.is-active {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.locus-dock-btn.is-hidden {
+  display: none;
+}
+
+.locus-dock-btn.is-muted {
+  color: var(--text-muted);
+}
+
+.locus-dock-compact {
+  padding: 9px 10px;
+}
+
+.locus-seat-label {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.locus-dock-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+.locus-vr-btn {
+  color: var(--text-muted);
+}
+
+.locus-vr-btn.is-available {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.locus-vr-btn[aria-busy=true] { cursor: progress; color: var(--accent); }
+.pc-vr-note { font-size:14px; line-height:1.5; color:var(--text-muted); margin-top:14px; }
+
+.locus-vr-btn.is-available:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+/* Panels / Drawers */
+.locus-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: max(68px, calc(env(safe-area-inset-top) + 56px)) 18px
+    max(86px, calc(env(safe-area-inset-bottom) + 74px));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.locus-panel-backdrop.is-open {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.locus-panel {
+  width: min(760px, 100%);
+  max-height: min(100%, 560px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-panel);
+  background: var(--surface-strong);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transform: translateY(14px);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.locus-panel-backdrop.is-open .locus-panel {
+  transform: translateY(0);
+}
+
+.locus-panel[data-kind='seats'],
+.locus-panel[data-kind='atmosphere'],
+.locus-panel[data-kind='info'] {
+  width: min(440px, 100%);
+}
+
+/* Keep the focal point visible while changing fire, lamps or time of day. */
+@media (min-width: 1000px) {
+  .locus-panel[data-kind='atmosphere'] {
+    margin-left: auto;
+    width: min(380px, 34vw);
+  }
+}
+
+.locus-panel-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 18px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.locus-panel-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.locus-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.locus-panel-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.locus-search {
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 6px 12px;
+  width: 164px;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.locus-search:focus {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.locus-search::placeholder {
+  color: var(--text-muted);
+}
+
+.locus-close-btn {
+  appearance: none;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.locus-close-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.locus-close-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.locus-panel-body {
+  padding: 14px 18px 18px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Thumbnail Picker Grid */
+.locus-card-grid {
+  padding: 14px 16px 18px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 12px;
+}
+
+.locus-empty-state {
+  grid-column: 1 / -1;
+  padding: 28px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.locus-card {
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+}
+
+.locus-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.locus-card.is-selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.locus-card-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.locus-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.locus-card-meta {
+  padding: 9px 11px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.locus-card-title {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.locus-card-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Seats & Controls */
+[data-clearance] { color: var(--accent); font-size: .92em; }
+
+.locus-section-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.locus-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.locus-choice-pill {
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.locus-choice-pill:hover {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.locus-choice-pill.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.locus-control-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.locus-lights-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.locus-lights-detail[hidden] {
+  display: none;
+}
+
+.locus-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.locus-sub-row {
+  margin-top: 2px;
+}
+
+.locus-control-label {
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.locus-control-value {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.locus-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 4px;
+}
+
+.locus-preset-row {
+  display: flex;
+  gap: 6px;
+}
+
+.locus-mini-pill {
+  flex: 1;
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.locus-mini-pill:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.locus-mini-pill.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.locus-switch {
+  appearance: none;
+  border: 1px solid var(--border);
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.locus-switch.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.locus-switch-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.18s ease;
+}
+
+.locus-switch.is-on .locus-switch-thumb {
+  transform: translateX(18px);
+}
+
+.locus-lum-list {
+  margin-top: 4px;
+}
+
+/* Credits / Info */
+.locus-credit-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.locus-credit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.locus-credit-head .locus-section-label {
+  margin-bottom: 0;
+}
+
+.locus-license-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+a.locus-license-tag:hover {
+  border-color: rgba(243, 200, 130, 0.5);
+  background: rgba(243, 200, 130, 0.24);
+}
+
+.locus-license-tag svg,
+.locus-credit-link svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  opacity: 0.82;
+}
+
+.locus-credit-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.locus-credit-title small {
+  color: var(--text-muted);
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+
+.locus-credit-line {
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.locus-credit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.locus-credit-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.locus-credit-link:hover {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--accent);
+}
+
+.locus-credit-notes {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+details.locus-credit-notes {
+  white-space: pre-line;
+}
+
+.locus-credit-notes summary {
+  cursor: pointer;
+  color: var(--text);
+  padding-block: 6px;
+}
+
+.locus-inline-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(243, 200, 130, 0.45);
+  text-underline-offset: 2px;
+}
+
+.locus-inline-link:hover {
+  text-decoration-color: var(--accent);
+}
+
+.locus-credit-footer {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.45;
+  padding-top: 4px;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+  .locus-credit-card .locus-credit-link,
+  .locus-credit-card .locus-license-tag {
+    min-height: 36px;
+    border-radius: 12px;
+    font-size: 12.5px;
+  }
+
+  .locus-credit-line, .locus-credit-notes, .locus-credit-footer {
+    font-size: 13px;
+  }
+
+  .locus-credit-notes summary, .locus-credit-footer .locus-inline-link {
+    padding-block: 10px;
+  }
+}
+
+/* Loading & Toast */
+.locus-loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 17;
+  width: min(410px, calc(100vw - 40px));
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--surface-strong);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .12);
+  border: 1px solid var(--border);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+.locus-loading.is-visible {
+  opacity: 1;
+  transition-delay: .15s;
+}
+.locus-loading.is-arrival {
+  width: min(440px, calc(100vw - 44px));
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.locus-about-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.locus-about-icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.locus-about-titles {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.locus-about-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.locus-about-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.locus-loading-brand {
+  display: none;
+}
+
+.locus-loading-pair {
+  display: none;
+}
+.is-arrival .locus-loading-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.locus-loading-pair figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 530;
+}
+.locus-loading-pair img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: auto;
+  background: var(--surface);
+  box-shadow: 0 16px 60px #0004;
+}
+.locus-loading-pair.text-only img { display: none; }
+.locus-loading-pair figcaption {
+  flex: 1;
+  line-height: 1.3;
+}
+.locus-loading.is-arrival .locus-loading-text {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.locus-loading.is-arrival .locus-loading-meta { justify-content: center; }
+.locus-loading.is-arrival progress { margin-top: 8px; }
+.locus-loading-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 530;
+}
+.locus-loading-detail {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 440;
+}
+.locus-loading progress {
+  margin-top: 13px;
+  display: block;
+  width: 100%;
+  height: 3px;
+  border: none;
+  border-radius: 3px;
+  background: #ffffff26;
+  overflow: hidden;
+  appearance: none;
+  color: var(--accent);
+}
+.locus-loading progress::-webkit-progress-bar { background: transparent; }
+.locus-loading progress::-webkit-progress-value { background: var(--accent); }
+.locus-loading progress::-moz-progress-bar { background: var(--accent); }
+.locus-loading progress:indeterminate {
+  background: linear-gradient(90deg, transparent, var(--accent), transparent) no-repeat #ffffff26;
+  background-size: 50% 100%;
+  animation: loading-glide 1.4s ease-in-out infinite alternate;
+}
+@keyframes loading-glide {
+  from { background-position-x: -80%; }
+  to { background-position-x: 180%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .locus-loading progress:indeterminate { animation: none; background-position-x: center; }
+}
+.locus-hud.is-arriving { visibility: hidden; }
+.locus-retry-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.locus-hud.is-arriving .move-hint { display: none; }
+@media (max-height: 510px) {
+  .locus-loading.is-arrival { width: min(100vh, 100vw - 44px, 440px); }
+  .is-arrival .locus-loading-pair { margin-bottom: 13px; }
+}
+@media (max-height: 240px) {
+  .locus-loading-pair img,
+  .is-arrival .locus-loading-brand { display: none; }
+}
+
+.locus-retry-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.locus-retry-overlay.is-visible {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.locus-retry-card {
+  max-width: 360px;
+  padding: 18px 20px;
+  border-radius: var(--radius-panel);
+  background: var(--surface-strong);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.locus-retry-msg {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.locus-retry-btn {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  padding: 8px 22px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.12s ease;
+}
+
+.locus-retry-btn:hover {
+  background: rgba(243, 200, 130, 0.28);
+}
+
+.locus-toast {
+  position: fixed;
+  top: max(68px, calc(var(--title-bottom, 54px) + 10px));
+  left: 50%;
+  transform: translate(-50%, -8px);
+  z-index: 40;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-strong);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--border-strong);
+  font-size: 13px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.locus-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Error screen */
+.locus-fatal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  gap: 10px;
+}
+
+.locus-fatal-icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  margin-bottom: 4px;
+}
+
+.locus-fatal h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.locus-fatal p {
+  margin: 0;
+  max-width: 480px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* Narrow viewports (phones portrait & compact widths) */
+@media (max-width: 680px) {
+  .locus-topbar {
+    top: max(12px, env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+  }
+
+  .locus-brand-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .locus-brand-name {
+    display: none;
+  }
+
+  .locus-title-pill {
+    padding: 8px 13px;
+    font-size: 13px;
+    max-width: calc(100vw - 120px);
+  }
+
+  .locus-dock {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 4px 5px;
+    gap: 1px;
+    max-width: calc(100vw - 16px);
+  }
+
+  .locus-dock-btn {
+    padding: 8px 8px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+
+  .locus-dock-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .locus-dock-compact {
+    padding: 8px 7px;
+  }
+
+  .locus-dock-divider {
+    margin: 0 2px;
+  }
+
+  .locus-vr-btn span {
+    display: none;
+  }
+
+  [data-action='fullscreen'] {
+    display: none;
+  }
+
+  .locus-search {
+    width: clamp(124px, 40vw, 168px);
+  }
+
+  .locus-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* Mobile portrait bottom-sheet drawer */
+@media (max-width: 680px) and (min-height: 501px) {
+  .locus-hud.panel-open .locus-dock { visibility: hidden; }
+  .locus-panel-backdrop {
+    z-index: 28;
+    padding: max(60px, calc(var(--title-bottom, 50px) + 10px)) 0 0;
+    background: rgba(6, 8, 12, 0.34);
+  }
+
+  .locus-panel,
+  .locus-panel[data-kind='seats'],
+  .locus-panel[data-kind='atmosphere'],
+  .locus-panel[data-kind='info'] {
+    width: 100%;
+    max-height: min(76vh, 100%);
+    border-radius: 20px 20px 0 0;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Mobile landscape & compact-height viewports (e.g. 844x390, 667x375) */
+@media (max-height: 500px) {
+  .locus-topbar {
+    top: max(10px, env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+  }
+
+  .locus-title-pill {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    max-width: calc(100vw - 72px);
+  }
+
+  .locus-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .locus-icon-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .locus-dock {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding: 4px 5px;
+    gap: 2px;
+    max-width: calc(100vw - 20px);
+  }
+
+  .locus-dock-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .locus-dock-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .locus-dock-compact {
+    padding: 7px 8px;
+  }
+
+  .locus-panel-backdrop {
+    z-index: 20;
+    padding: max(50px, calc(env(safe-area-inset-top) + 46px))
+      max(14px, env(safe-area-inset-right))
+      max(58px, calc(env(safe-area-inset-bottom) + 52px))
+      max(14px, env(safe-area-inset-left));
+  }
+
+  .locus-panel {
+    width: min(680px, 100%);
+    max-height: 100%;
+    border-radius: 16px;
+  }
+
+  .locus-panel[data-kind='seats'],
+  .locus-panel[data-kind='atmosphere'],
+  .locus-panel[data-kind='info'] {
+    width: min(440px, 100%);
+  }
+
+  .locus-panel-head {
+    padding: 10px 14px 9px;
+  }
+
+  .locus-panel-head h2 {
+    font-size: 14px;
+  }
+
+  .locus-panel-body {
+    padding: 10px 14px 14px;
+    gap: 12px;
+  }
+
+  .locus-card-grid {
+    padding: 10px 12px 14px;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  .locus-card-meta {
+    padding: 7px 9px 8px;
+  }
+
+  .locus-choice-pill {
+    padding: 6px 11px;
+    font-size: 12.5px;
+  }
+
+  .locus-toast {
+    top: max(50px, calc(var(--title-bottom, 44px) + 10px));
+    font-size: 12px;
+    padding: 6px 13px;
+  }
+}
+
+/* Input guide and two-thumb controls */
+.locus-hud.is-hidden,
+.locus-hud.is-hidden:hover { opacity: 0; }
+.locus-title-pill { margin-right: auto; }
+.locus-topbar { gap: 8px; }
+.move-hint {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  bottom: max(88px, calc(env(safe-area-inset-bottom) + 68px));
+  transform: translateX(-50%);
+  color: var(--text);
+  background: var(--surface);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  font: 500 12px var(--font);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 30px;
+  padding: 7px 13px;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: dismiss-hint 8s ease forwards;
+}
+@keyframes dismiss-hint {
+  0%,85% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+.move-hint i { height: 12px; width: 1px; background: var(--border-strong); margin: 0 4px; }
+.has-moved .move-hint, .panel-open .move-hint, .panel-open .walk-pad,
+.panel-open .sound-pill, .panel-open .places-hint,
+.sound-pill[hidden], .places-hint[hidden] { display: none; }
+.sound-pill {
+  pointer-events: auto;
+  appearance: none;
+  position: absolute;
+  top: max(64px, calc(var(--title-bottom, 52px) + 10px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(243, 200, 130, 0.42);
+  background: var(--surface-strong);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  color: var(--text);
+  font: 520 13px var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.sound-pill svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.sound-pill:hover {
+  background: linear-gradient(var(--accent-bg), var(--accent-bg)), var(--surface-strong);
+  border-color: rgba(243, 200, 130, 0.65);
+}
+.sound-pill:active { transform: translateX(-50%) scale(0.97); }
+.places-hint {
+  pointer-events: auto;
+  appearance: none;
+  position: absolute;
+  left: 50%;
+  bottom: max(84px, calc(env(safe-area-inset-bottom) + 66px));
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-strong);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  color: var(--accent);
+  font: 520 12.5px var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  animation: places-hint-fade 6.5s ease forwards;
+}
+@keyframes places-hint-fade {
+  0% { opacity: 0; transform: translate(-50%, 4px); }
+  10%, 82% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}
+@media (max-width: 680px) {
+  .places-hint { bottom: max(74px, calc(env(safe-area-inset-bottom) + 60px)); }
+}
+kbd {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:21px;
+  padding:2px 5px;
+  font: 550 11.5px var(--font);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px var(--border-strong);
+  background: rgba(240,246,255,.065);
+  border-radius: 5px;
+}
+.locus-panel[data-kind='controls'] { width: min(410px,100%); max-height: min(100%,690px); }
+.control-tabs { display:flex; flex-shrink:0; padding:3px; border-radius:12px; background:rgba(0,0,0,.21); }
+.control-tabs button {
+  appearance:none;
+  border:0;
+  background: transparent;
+  color:var(--text-muted);
+  flex:1;
+  font: 500 12px var(--font);
+  padding:9px 4px;
+  border-radius:9px;
+  cursor:pointer;
+}
+.control-tabs button:is(:hover,[aria-pressed=true]) { background:var(--surface-hover); color:var(--text); }
+.control-rows>div {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:13px;
+  min-height: 36px;
+}
+.control-rows>div+div { border-top:1px solid rgba(255,255,255,.06) }
+.control-rows>div>span:last-child { display:flex; gap:4px; color:var(--accent); text-align:right; }
+.control-rows kbd { color:var(--text); }
+/* Keep movement and scene keys simultaneously in sight above the dock. */
+@media (min-width:681px) {
+  .locus-panel[data-kind=controls]:has(.keyboard-guide) { width:min(596px,100%); }
+  .keyboard-guide {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(9,auto);
+    grid-auto-flow:column;
+    column-gap:32px;
+  }
+  .keyboard-guide>div:nth-child(10) { border-top:none; }
+}
+@media (min-width:681px) and (max-height:719px) {
+  [data-kind=controls] .locus-panel-body { padding-top:8px; gap:8px; }
+  .keyboard-guide>div { min-height:30px; }
+}
+.walk-pad {display:none}
+@media (any-pointer:coarse) {
+  .walk-pad {
+    display: flex;
+    align-items:center;
+    justify-content:space-between;
+    right:max(23px,calc(18px + env(safe-area-inset-right)));
+    gap:14px;
+    position:absolute;
+    bottom:max(92px,calc(80px + env(safe-area-inset-bottom)));
+    left:max(23px,calc(18px + env(safe-area-inset-left)));
+  }
+  .stick-base, .altitude button {
+    border-radius: 50%;
+    border:1px solid rgba(255,255,255,.36);
+    box-shadow:0 2px 10px #0002, inset 0 1px 10px #0001;
+    background-color:rgba(13,16,22,.29);
+    pointer-events:auto;
+    color:white;
+    display:grid;
+    place-items:center;
+    touch-action:none;
+    -webkit-touch-callout:none;
+  }
+  .stick-base {width:91px;height:91px;}
+  .stick-base i {
+    display:block;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:rgba(255,255,255,.5);
+    border:1px solid rgba(255,255,255,.5);
+    box-shadow:0 2px 5px #0003;
+  }
+  .altitude {
+    display:grid;
+    border-radius:25px;
+    border:1px solid #ffffff45;
+    background:rgba(13,16,22,.48);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+  }
+  .altitude button {
+    width:46px;height:46px;padding:0;
+    appearance:none;
+    border:none;
+    background:transparent;
+    box-shadow:none;
+  }
+  .altitude button svg {width:22px;height:22px;pointer-events:none;}
+  .altitude::before {content:"";position:absolute;top:50%;left:23%;right:23%;height:1px;background:#ffffff38;}
+  .altitude {position:relative;}
+  .altitude button:active,.altitude button.held {color:var(--accent);background:#ffffff26;}
+  .altitude button:focus-visible {outline:2px solid var(--accent);}
+  .move-hint { display:none }
+}
+/* Keep a thumb's reach to the toolbar on short phones without
+   covering the foreground. The stick still has at least a 68 px target. */
+@media (any-pointer:coarse) and (orientation:portrait) and (max-width:680px) and (max-height:799px) {
+  .walk-pad {
+    left:max(clamp(10px,6vh - 24px,23px), env(safe-area-inset-left));
+    right:max(clamp(10px,6vh - 24px,23px), env(safe-area-inset-right));
+    bottom:max(72px,calc(60px + env(safe-area-inset-bottom)));
+  }
+  .stick-base { width:clamp(68px,12vh,91px); height:auto; aspect-ratio:1; }
+  .stick-base i { width:40%; height:auto; aspect-ratio:1; }
+}
+@media (max-height:500px),(max-width:680px) { .move-hint { display:none; } }
+
+/* Sky controls stay off the sight line on wide screens. */
+.locus-panel[data-kind='sky'] { width: min(374px,100%); max-height: min(100%, 708px); }
+@media(min-width:780px) {
+  .locus-panel[data-kind='sky'] { margin-left:auto; width:min(374px,40vw); }
+}
+.locus-panel-body.sky-settings {
+  display:block;
+  padding:0 17px 13px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.25) transparent;
+}
+.sky-settings section { padding:14px 0; border-bottom:1px solid var(--border); }
+.sky-settings [hidden], .room-return[hidden],
+.locus-hud.view-only :is(.locus-title-dot, .locus-title-room, .move-hint),
+.locus-hud.panel-open .room-return { display:none; }
+.room-return {
+  position:absolute; top:max(70px,calc(env(safe-area-inset-top) + 60px));
+  left:max(18px,env(safe-area-inset-left)); pointer-events:auto;
+  color:var(--text); border:1px solid var(--border);
+  background:var(--surface); backdrop-filter:var(--blur);
+  border-radius:30px; padding:9px 15px; font-size:13px;
+}
+/* Keep Show room selectable and legible while a VR request is pending. */
+@media(min-width:681px) {
+  .locus-hud.view-only:not(.panel-open) ~ .locus-toast { max-width:calc(100vw - 350px); }
+}
+@media(max-width:680px) {
+  .locus-hud.view-only:not(.panel-open) ~ .locus-toast { top:max(120px,calc(var(--title-bottom, 60px) + 62px)); }
+}
+.sky-settings button {
+  appearance:none; font:inherit; font-weight:500; font-size:13px; border:0; color:var(--text);
+  border-radius:10px; min-height:34px; cursor:pointer; padding:5px;
+  transition:background .12s,color .12s; background:transparent;
+}
+.sky-settings button:hover,.room-return:hover { background:var(--surface-hover); }
+.sky-settings button:focus-visible,.room-return:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.sky-settings button[aria-pressed=true] { color:var(--accent); background:var(--accent-bg); }
+.sky-switch, .sky-actions { display:flex; align-items:center; gap:3px; }
+.sky-switch { border-radius:13px; background:rgba(6,9,14,.38); padding:3px; }
+.sky-switch button, .sky-actions button { display:flex; justify-content:center;align-items:center; gap:6px; flex:1; }
+.sky-switch svg { width:17px;height:17px; stroke:currentColor; stroke-width:1.65;fill:none;stroke-linecap:round; }
+.sky-tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+.sky-tiles button {
+  background:rgba(224,235,255,.044); display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:7px;min-height:66px;font-size:12px;
+}
+.sky-tiles i {
+  display:block; width:24px; height:24px; border-radius:100%;
+  background:linear-gradient(#657ea8 12%,#b8dcff 54%,#ffdbad 64%,#594b43 66%,#1e2731 81%);
+}
+.sky-tiles [data-sky=moon] i { background:transparent;box-shadow:inset -7px -3px 0 0 #fff5df;transform:rotate(55deg); }
+.sky-tiles [data-sky=galaxy] i {
+  background:radial-gradient(ellipse 64% 16%,#ffe5c5 0%,#b8a6bf 33%,#7369b4 57%,transparent 78%),
+    radial-gradient(1.3px 1.3px at 33% 26%,#fff 50%,transparent),radial-gradient(1px 1px at 68% 72%,#fff 60%,transparent),
+    radial-gradient(ellipse at center,#444677,#121826 74%); transform:rotate(-40deg);
+}
+.sky-tiles [data-sky=aurora] i {
+  background:radial-gradient(ellipse 120% 73% at 30% 8%,#1a2442 0%,#42468f 35%,#209982 55%,#9bffd6 70%,#144452 83%,#0d222c 100%);
+}
+.sky-tiles [data-sky=solar] i { background:radial-gradient(circle,#10141b 52%,#fff5c6 61%,#fff 69%,transparent 74%);box-shadow:-1px 0 9px #ffd08988; }
+.sky-tiles [data-sky=lunar] i { background:radial-gradient(circle at 29% 33%,#451d21 6%,#b24728 64%,#ffb76f); }
+.sky-range {
+  display:flex;gap:11px;align-items:center;min-height:31px; font-size:13px; font-weight:500;
+  color:var(--text); margin:9px 2px -4px;
+}
+[data-row=hour] { margin:-5px 2px 8px; }
+.sky-range output { text-align:right;min-width:43px;color:var(--accent);font-variant-numeric:tabular-nums; }
+.sky-range input { accent-color:var(--accent); cursor:pointer; min-width:0; flex:1; margin:0; height:26px; }
+[data-range=hour] {
+  appearance:none; border:0;
+  background:linear-gradient(to right,#415178,#ac8fa4 22%,#ffa564 26%,#9cd1ff 45%,#8dc7f8 63%,#ff9362 75%,#64577e 85%,#415178) 50% 50%/100% 6px no-repeat;
+}
+[data-range=hour]::-webkit-slider-thumb {
+  appearance:none;border:none;width:15px;height:15px;background:white;
+  box-shadow:0 1px 6px #0b111aba; border-radius:50%;
+}
+.sky-actions { padding-top:12px;gap:8px; }
+.sky-actions button,.sky-settings [data-play] { background:rgba(225,235,255,.08); }
+[data-transit] { display:flex;gap:8px;align-items:center;margin-top:11px; }
+[data-transit] label { flex:1; min-width:0; margin:0; }
+[data-transit] label span { position:absolute;width:1px;height:1px;overflow:hidden; }
+[data-transit] button { width:64px; }
+.sky-settings .show-sky,.sky-settings .sky-example { color:var(--accent); width:100%;margin-top:7px; }
+.sky-settings .show-sky { margin-bottom:-7px; }
+@media(max-width:680px) {
+  .locus-panel[data-kind=sky] { max-height:min(64dvh,100%); }
+  .locus-panel-backdrop:has([data-kind=sky]) { background:transparent; }
+  .sky-settings button { min-height:39px; }
+  .sky-settings section { padding:11px 0; }
+  .sky-tiles button { font-size:11.5px; min-height:60px; }
+  .locus-dock .locus-dock-btn { padding:10px 7px; min-height:39px; }
+  .room-return { top:max(57px,calc(env(safe-area-inset-top) + 47px)); left:12px; }
+}
+@media(max-width:420px) {
+  .locus-dock .locus-dock-btn { padding:9px 6px; }
+  .locus-dock [data-panel=atmosphere] span { display:none; }
+}
+@media(max-width:365px) {
+  .locus-dock [data-panel=rooms] span, .locus-dock [data-panel=views] span { display:none; }
+  .locus-panel-body.sky-settings { padding:0 10px 10px; }
+  .sky-settings button { font-size:11.5px; }
+}
+
+.ride-shortcut {
+  grid-column:1/-1; display:flex; align-items:center; gap:11px; min-height:51px; padding:9px 14px;
+  border:1px solid rgba(255,211,145,.2); border-radius:16px; background:var(--accent-bg);
+  font:inherit; color:var(--accent); cursor:pointer; font-size:14px; text-align:left;
+}
+.ride-shortcut strong { font-weight:600; flex:1; }
+.ride-shortcut span { color:var(--text); font-size:13px; }
+.ride-shortcut:hover { background:rgba(255,214,165,.21); }
+.trip-head { display:flex; justify-content:space-between; font-size:14px; align-items:baseline; }
+.trip-head output { color:var(--accent); font-size:13px; font-variant-numeric:tabular-nums; }
+[data-journey] .sky-switch button { min-width:0; padding-inline:2px; }
+@media(max-width:380px) {
+  .ride-shortcut span { display:none; }
+  [data-journey] .sky-switch button { font-size:12px; }
+}
+
+.locus-dock-btn.is-trip svg:not(.ride-symbol),
+.locus-dock-btn:not(.is-trip) .ride-symbol { display:none; }
+.ride-shortcut .ride-symbol { width:23px; height:23px; }
+
+/* The centre of the sky stays visible while scrubbing on a phone. Keep
+   the original, taller selection sheet until a subject has been framed. */
+@media(max-width:779px) and (min-height:501px) {
+  .locus-panel-backdrop:has([data-kind=sky] [data-subject]:not([data-subject=original])) {
+    padding-bottom:0; z-index:28;
+  }
+  .locus-panel[data-kind=sky]:has([data-subject]:not([data-subject=original])) {
+    max-height:min(38dvh,100%);
+    width:min(430px,100%);
+    border-radius:20px 20px 0 0;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+}
+@media(min-width:560px) and (max-height:500px) {
+  .locus-panel[data-kind=sky] { margin-left:auto; width:min(374px,43vw); max-height:100%; }
+  .locus-panel-body.sky-settings { padding:0 9px 9px; }
+  .sky-settings button { font-size:11px; padding-inline:2px; }
+}
+
+.sun-path summary {
+  cursor:pointer;
+  color:var(--text);
+  font-size:13px;
+  margin:5px 0 -7px;
+  padding:11px 3px;
+  border-radius:8px;
+}
+.sun-path summary:focus-visible { outline:2px solid var(--accent); }
+.sun-path summary span { float:right; color:var(--text-muted,var(--accent)); }
+.sun-path[open] summary { margin-bottom:0; }
+.sun-path .sky-switch button { padding-inline:2px; min-width:0; }
+.sun-path .sky-actions { margin:6px 0 0; }

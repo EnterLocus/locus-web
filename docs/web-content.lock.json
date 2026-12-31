@@ -1,0 +1,277 @@
+{
+  "metadata": {
+    "catalog": "2441c6abc2dc9446ac515e573888c519bda288597a835729f921fc53abc192b5",
+    "support-matrix": "f9df12e537d00a2043e87aa4a62b22196e12f672e52340d39698e8dc5247bb94",
+    "attributions": "712a9d03504f20278bfda43e5a99d852b45d9f27b8ee9764c9f129034a8efc8c"
+  },
+  "sharedSkySHA256": "bc92cd97490565318778d2b019961446968ee61264175cd9143836d7fabe11c5",
+  "packages": {
+    "destination.alpine-ridge": {
+      "version": "1.5.0",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "e15ce497201f8778d242120ba28bc974562bf54e325eed06ef644d5f56d95a27",
+      "assetsSHA256": "3723ca300828492fb60d7f4cf44ec3ae6387a52b1cb23a0b618db9c2351ad675"
+    },
+    "destination.ancient-forest": {
+      "version": "1.1.9",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "ea09c70983a6f5d2b6f6ae63da2946d351fd577ec962d55ec438e406255ec9bc",
+      "assetsSHA256": "add3dc03f9bb7c3b77d8fcb45bb5940c569d284e3a913366d3fffd8c7a73b936"
+    },
+    "destination.aurora-black-ice-shore": {
+      "version": "1.1.4",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "df43ea1d1680896471e29c88d2a1b407286cffdbf9998b8f68514615d18e366e",
+      "assetsSHA256": "e12dc46d9273b3f899b31951aab12d4e4c5d717dac3c51b31e90962d54009dfd"
+    },
+    "destination.black-hole-ring": {
+      "version": "1.0.6",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "0dfbb680c8339161deec2898f9758f0bd366a9adfaf3ebf68939c4948efadb54",
+      "assetsSHA256": "710c1e184bb76b775b9e5d02fcaf606cf6f1bf893b20478791590b8bddaa493b"
+    },
+    "destination.celestial-cloud-sea": {
+      "version": "1.0.4",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "d5fbe5af694fb0958d6818c59e9f5743dcef473cc0fb4e355b6fba953958acb8",
+      "assetsSHA256": "96c4679e8ada9601d6a5feaab72341e72c2543e5a9ac3c282c0b1978712da214"
+    },
+    "destination.chalk-dune-dawn": {
+      "version": "1.4.0",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "8a8fa5e92366f01bca2cc5cd4ca5edc63793aa246538b83c9f66e538605c915d",
+      "assetsSHA256": "09f5d81ab68b604abe468b8e4646a41c7c4c9b1b8797f03e47ab24f8196235c9"
+    },
+    "destination.cloud-garden-isles": {
+      "version": "1.1.6",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "9c476f6968361c496876f9df910741f199c087dec443c0aa505a54c9e1e29d00",
+      "assetsSHA256": "25a1f7cbf5b650b07fbc210c603a0d0f3117d58705bd25fe215ae9705917c465"
+    },
+    "destination.desert-canyon-oasis": {
+      "version": "1.10.3",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "148901689be214b4c8be59428a236147ca94dab050914fbb6c1eaa10a21dd9df",
+      "assetsSHA256": "e7ea4c1b45e686f8134876e1089f58ae984093a2f835d595359af7b0e5ca28e7"
+    },
+    "destination.earth-from-space": {
+      "version": "1.1.7",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "5fa14a0c54b7bcc0be8465ea42e742ffafbee3efa3fdecb176102e038ea6bf5e",
+      "assetsSHA256": "79a1a162feb9118426d6658e67d4e8d96ce60c9aef8ceb4c011dbe5fe3f24fcb"
+    },
+    "destination.emerald-grotto": {
+      "version": "1.8.1",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "72cd05d20718e1cecac272a0e926c75388b7f49899b82f2e89b508dbe5dc2056",
+      "assetsSHA256": "a462c19efda0f543af6eeddfa92c05751e90ce0392744780dc01a6d3ceed8257"
+    },
+    "destination.galactic-ledge": {
+      "version": "1.0.4",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "78376e01500b90d98c807b461a9ae546e4a336b56e00ea5c35eaa2be53d3c716",
+      "assetsSHA256": "dfa9aeac82f0097fe425adfa48442ee1d8dd093f9dcd2d41b50ea093f55f2d8b"
+    },
+    "destination.graniteperch": {
+      "version": "1.0.13",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "1b5a6d1c53a91f56233f1b18768b4942334e4c91b4e4875eadc4de0004f72191",
+      "assetsSHA256": "7d42a51769dbecd8e06cfd14cc2eb5002cb985724d16a23821d503216ff2fd3a"
+    },
+    "destination.jungle-terraces": {
+      "version": "1.0.9",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "f22ba1b5b4ecef399f734cb96419762c3b652d493849cbf493d12857fe6f9e5d",
+      "assetsSHA256": "06b34d82b0448a07338a66b92369e7bbb90caae8ee288b5777c85795c48d19a0"
+    },
+    "destination.low-orbit-earth": {
+      "version": "2.1.2",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "c33abd6e09a3aa11c669f499b329d53ecbdd67e82b0b9aa4234b106517a041e1",
+      "assetsSHA256": "22a2b26016767667e4d672498108b62ca85092d5e4ee7f51cc793055513fe79e"
+    },
+    "destination.moonlit-silvergrass-ridge": {
+      "version": "1.0.3",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "2d297d725aa56047f7061cbe28338998831db8282f483a788a9ffa5ee5817a89",
+      "assetsSHA256": "c60e47b0cc873dc84a1a74b057a60842cf2aa5ab37400e671994f4212ee0c9cd"
+    },
+    "destination.ocean-line": {
+      "version": "1.0.4",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "b16c27dfdb4abbd11447478012ba8a04639b9c34d792b75f59521c8d93db651b",
+      "assetsSHA256": "0d15e5408527ec2c341bd241bedf7350e85ce0b248ddb01dc4bc8b77e4ba30a3"
+    },
+    "destination.snowy-alpine-ridge": {
+      "version": "1.1.6",
+      "license": "LicenseRef-EnterLocus-Web",
+      "packageSHA256": "79918096bfaf50b6573cdc7ffd4216ab040c62a2d356d8299b30651f1d6283fe",
+      "assetsSHA256": "4f66bb8891833fc0bc5516ebff0db7f4f6e1ca3921cc0afabce4c2fee37f455f"
+    },
+    "destination.sunlit-bay": {
+      "version": "1.8.18",
+      "license": "LicenseRef-EnterLocus-Web",
+      "packageSHA256": "50b7c9f68a94d55787150424eb92e806337694ad3bcf77c9aa70d86e5475bd5e",
+      "assetsSHA256": "bafe2afd487776e7c91a755aace5c99f2913ddac4fd881003f14ffdc96b5aa46"
+    },
+    "destination.sunlit-cloud-walkway": {
+      "version": "1.4.4",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "3b36c7424df3c54d7967197b3379019d4e8ed8aa326505be879ba99485883c2a",
+      "assetsSHA256": "ae24dfdfc07b9ed04c44fc5a8cf4f02ad9a9edf188e1b3f6a430a1cd0d3d87a9"
+    },
+    "destination.sunvault": {
+      "version": "1.2.11",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "dafa48562cd2e59dc3e2661056575921ea3cb04c0254aee7eb8f2ec18d52d145",
+      "assetsSHA256": "685e0644853f30743fba68e518193969137386b9edb082777211ea7b8e49b06d"
+    },
+    "destination.tropical-shallow-bay": {
+      "version": "1.1.1",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "2ebc9f05aac06c01bd41b7b3a7aea4e63409f695de821da17950bce7e78f3228",
+      "assetsSHA256": "ac0a29c9da651bfed616711bf9fe5bc7f68bb7c34401301ef24410f2a238ce46"
+    },
+    "space.alpine-scriptorium": {
+      "version": "1.1.9",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "14b6fa879302951abdcdbcd7ed11c382f82aa93fcdac1e9301153f3c84c4d1f9",
+      "assetsSHA256": "a3581dab33477775769f78d21fa0834103da021a0ac998f7ac353950c3e83f4c"
+    },
+    "space.atrium-loft": {
+      "version": "1.2.3",
+      "license": "CC-BY-4.0",
+      "packageSHA256": "1fce91a8746c17137360745fef80d9e187245f5f375d7961adb0446ef1e3ef66",
+      "assetsSHA256": "cc204befe29a19469d72533f3e0195447f9424bd33778d3eb277fd0c9079a0be"
+    },
+    "space.christmas-cabin-living-room": {
+      "version": "1.4.3",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "f2e4deda87b98ecbff196b62def66594488f3b45c3e8d2708c14bd1f19ebb2c1",
+      "assetsSHA256": "8ecc6cb2007518b109c125ddc0508633e272ffaaf8c1e8b5086617cc68087f46"
+    },
+    "space.cloud-fan-pavilion": {
+      "version": "1.0.20",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "c7bc0a638c9109896064bce533527d496d10ea7153b301a44c826ce681b4d98d",
+      "assetsSHA256": "82b312bcbae6c6b5a6d08aa51b6c979db3b018065b4a244c54b306202f226790"
+    },
+    "space.cloud-garden-cabin": {
+      "version": "1.0.13",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "dd4139554abf2864fbf6d84106604930697bcd825a23bf5b8d43be24af361488",
+      "assetsSHA256": "7964126777b2b3c48b696a1b74a68763254174a33516d7b8a37a518522b995bc"
+    },
+    "space.cloud-promenade-terrace": {
+      "version": "2.0.10",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "b91788707fa4f04713911238238be5410b30f42f051ae88b064d8e6b07d350ad",
+      "assetsSHA256": "75325416ffa7c1e2f0a246f89489d9b715957a036176e8236c383a296fb7ffc0"
+    },
+    "space.cloudvault-retreat": {
+      "version": "1.0.9",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "d4a4b4e73ed088dac9bd70fc5bed4267707c1e7dd0918b14798d0e2bae6e71c5",
+      "assetsSHA256": "d49bd73043a567950775a0a8f3165e38cde8074be380ce9f97901bcada73a8f7"
+    },
+    "space.courtyard-gallery": {
+      "version": "1.2.2",
+      "license": "CC-BY-4.0",
+      "packageSHA256": "5ee5343fa58c8dd3cfcc3578b7b92fd2ad6daf8dbcb15efc97700ba432de9e74",
+      "assetsSHA256": "02cd22279f846f26caae8f3e40dc8b0ba5b6764188285aee2c2325cd99fdf835"
+    },
+    "space.crossbeam-house": {
+      "version": "1.1.12",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "407a2b62a47ff0d0414e2ca1196d09ae30ea60dd0b2bc6f1ea1d9c03dd8adb12",
+      "assetsSHA256": "34700336c7d60ac3bb630ea5858a0c7e2b09f61a9ca9359aacd99eaf8b0243e7"
+    },
+    "space.free-capsule": {
+      "version": "1.0.10",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "42305c5bdb17df91a16893297e073038cb5b8da5368d09b064b43aa0062a4380",
+      "assetsSHA256": "fec231f9582163d4fcf2d4edbcc7459634c1d9b0e16e2ff884a80d7e132440d0"
+    },
+    "space.hilltop-villa": {
+      "version": "1.1.2",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "29e79b415fe98a864c01260033aa84ad99d1bfe39cf3e10131a986cc8cd9cc7b",
+      "assetsSHA256": "80fc530cf7217d3f96b8a7127d44021ae5c8f55d4e8aabe706e46601a1045631"
+    },
+    "space.horizon-atelier": {
+      "version": "1.2.4",
+      "license": "CC-BY-4.0",
+      "packageSHA256": "2c5612a0d9552ab77ec7bc2eb25ab9ab66e0b1a6a0d93729169d9ca3d8120a46",
+      "assetsSHA256": "002e64373d3d6a1103f7530f9a6fcc664ce4fb3e5f192067d7b2f6c04216dbab"
+    },
+    "space.lakeside-cabin": {
+      "version": "1.0.22",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "0ec657a3e7c4e80e30d9614a1f27bdffe7a8f83e0b24681df7755471c213a3a2",
+      "assetsSHA256": "40fa4028e2594581af71732f431fa1b33dcb489f81d4ed508790cb57ac374cfa"
+    },
+    "space.lighthouse-lantern-room": {
+      "version": "1.0.8",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "bcc0a35e50f55eaafbc41acec4ecd0e5ece9c75c63482d109eec2e1439f44942",
+      "assetsSHA256": "bebd5feacb20dd1cb37b346be330f1e805a76c93b27ff952a762cdbf702366b2"
+    },
+    "space.mediterranean-loggia": {
+      "version": "1.0.17",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "663fb4d7ca326c47421c0c1b0a52ee189778f7b9fed8e4e77889b4d0bc35d67e",
+      "assetsSHA256": "7599107874eddb6940c8ec4bc33a702357656664b449df015b1c7b6ae55d4c52"
+    },
+    "space.moon-viewing-tea-deck": {
+      "version": "1.0.2",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "2134a88bc7ee8476555a0da3edf10962fc4fa06218103e5dd53531df282f9478",
+      "assetsSHA256": "8de3d8cb8110468a7d9ad3b9a86611e8567ace588e4a356962130ffa057dbb28"
+    },
+    "space.ocean-line-car": {
+      "version": "1.0.4",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "57ebe0f99a87786946118bda66d75e6b3177280f272aff67240873228be9c1ee",
+      "assetsSHA256": "1410699ff2aadec3d7b2c85d004eec7771dbe39d8570e36b2b5073e100c2a941"
+    },
+    "space.sunlit-cafe": {
+      "version": "1.0.16",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "52cf4393a330688b0237c7c2c996148734be6c7d0140e5ec4404c0967bd93e48",
+      "assetsSHA256": "cc36dfa8dba7cacc4f6a4ea9159899803bfd09258643c0650cb4874ad6721885"
+    },
+    "space.tidal-veranda": {
+      "version": "1.0.15",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "f68498a94aae7c158c63963d97f52e3c90014eb408105fbfc57e346be9e5aa12",
+      "assetsSHA256": "d20065ca2c3c51586b2305ff00cc0752380d31d4a4f9ca2de72c738eb54da7bb"
+    },
+    "space.winter-garden-breeze": {
+      "version": "1.0.18",
+      "license": "LicenseRef-EnterLocus-Example",
+      "packageSHA256": "e24ca661f996340b249fde1fa7fbbe9c1fa06e9dd3a58802e1ab19be412b9adf",
+      "assetsSHA256": "e5c41e65729bce28a0cc42513bf034898a96843c34c18d624f8fa61d60266bd1"
+    }
+  },
+  "scenesSHA256": "3421b3b5b0db40d758389f66dae1969d91a65f51a7a7d3ed3062976c139e32bd",
+  "covers": {
+    "atrium-clouds": "aedb42365d6784bee62f43dff6be0f713b17c91e2394fa96220d08f7e19d1929",
+    "aurora": "411515f1fc7e733e4c6c1c68c6440e9df3f9775514f5ffa3af8c9cf779769543",
+    "cloud-garden": "b6e6f48407edb5672e47ffeb67f26524cc9fdfe766fcd281afa1c27dd55543b8",
+    "cloud-promenade": "139efc65c6c779832fc725d8510b20d3d71a0103d654147c96c5d61e6d6e1679",
+    "cloud-villa": "e169de047b0d12ebb3b2a65587f6455e74aa2d6ed0961dda50029196aaf6fca1",
+    "crescent-shore": "0271b5e6f3150bf20edad80e8f470453c204e0fadd579eccd9b88747d022975a",
+    "event-horizon": "ad4c73ffe265176e0ef55f8dcc79eaf1831f348a44c4222758f3662520f6e7f5",
+    "fireworks": "887e30d76d56dca908b9e1a84881648f8c2ef03d1109d9bb34dc4dc68db77203",
+    "ocean-line": "f6335069a9b4254b300a5d68cfee1bee7dd9b3f9a10f9cdbeb25ff128fa80162",
+    "ocean-line-full": "2a9c7e26a2514cf5615b4de809c433bb25789469fa0d490961dd162ef6f56ea0",
+    "orbit": "bfdb55908a0e19c813ef800b0dffae2de9a105828cf97abecb3a021f34e95986",
+    "rainy-crescent": "f210e56035cc1f2b5117c34afa249abd2f2eae895871c25e9559761dcbd96155",
+    "reef": "f0e0aad3de7a29e7843c9c8c64090c6799b00471ae5d776fbea4ff01ef7cc2da",
+    "shallow-bay-lighthouse": "be0b22cdfb4046a520299098d44d57eb4c82c56df5640125db03fd871ab026cb",
+    "starry-night": "ab7855944e92f6e410f85e76ea71bd02f50d6a2e21b1e6dfc3764e44d18c7701",
+    "tidal-veranda": "28ee03f040786637e0af41140622f9015429da9c8cd0abd304c2e5d0021e72ca",
+    "totality": "032192f15588aff51da5df2dec82d8f6b5fb2b6f04afeae607398672e3a5f7c3",
+    "winter": "7cece2fc3a6c043f8d61baaa93e596a6c306177f9208177f5fe4ae2703b81747"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Locus Web",
+  "short_name": "Locus",
+  "description": "Pick a room. Pick what’s outside. Explore 17 interactive 3D worlds in your browser or WebXR headset.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090c11",
+  "theme_color": "#0b0e12",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

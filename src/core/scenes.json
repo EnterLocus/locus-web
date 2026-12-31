@@ -1,0 +1,19 @@
+[
+  {"id":"ocean-line","title":"Ocean Line","room":"ocean-line-car","view":"ocean-line","params":"seat=cab&hour=16.3&at=25&sunsetAzimuth=86"},
+  {"id":"crescent-shore","title":"Crescent Shore","room":"horizon-atelier","view":"sunlit-bay","params":"lights=1&seat=terrace-lounge&pos=-2.05,0.2,3.53&yaw=-28&pitch=-7.5&fov=63&hour=16.49&sunsetAzimuth=-30"},
+  {"id":"atrium-clouds","title":"Atrium at Dusk","room":"atrium-loft","view":"celestial-cloud-sea","params":"lights=1&seat=sofa-center&hour=18.39&yaw=56&pitch=-5&fov=69&sunsetAzimuth=56"},
+  {"id":"fireworks","title":"Hanabi by the Sea","room":"hilltop-villa","view":"tropical-shallow-bay","params":"seat=seat.terrace-chair-north&pos=0,0,-5.24&yaw=90&pitch=32&sky=fireworks&hour=22.5&lights=1&progress=.835&sunsetAzimuth=0","coverParams":"progress=.891"},
+  {"id":"totality","title":"Totality Above the Clouds","room":"moon-viewing-tea-deck","view":"celestial-cloud-sea","params":"seat=seat.moon-tea-table&pos=.15,0,1.63&yaw=-8&pitch=4&sky=solar&solarElevation=15&progress=0&lights=1&sunsetAzimuth=-8","coverParams":"progress=.5"},
+  {"id":"rainy-crescent","title":"Rainy Crescent Bay","room":"courtyard-gallery","view":"sunlit-bay","params":"lights=1&seat=lounge-chair&pos=-3.25,.32,2.31&yaw=-50&pitch=-5&fov=67&hour=17.68&weather=rain&amount=.78&sunsetAzimuth=-50"},
+  {"id":"reef","title":"Beneath the Reef","room":"horizon-atelier","view":"sunvault","params":"lights=1&seat=terrace-lounge&hour=14&yaw=-1&pitch=-7&fov=74&control.hearth-fire=off"},
+  {"id":"winter","title":"Fireside Snow","room":"christmas-cabin-living-room","view":"snowy-alpine-ridge","params":"lights=1&seat=seat.hearth-armchair&hour=16.03&arc=winter&weather=snow&amount=.55&yaw=6&pitch=0&fov=70&sunsetAzimuth=10"},
+  {"id":"aurora","title":"Northern Lights","room":"moon-viewing-tea-deck","view":"aurora-black-ice-shore","params":"sky=aurora&seat=seat.moon-tea-table"},
+  {"id":"cloud-garden","title":"Cloud Garden","room":"cloud-garden-cabin","view":"cloud-garden-isles","params":""},
+  {"id":"cloud-villa","title":"Villa in the Clouds","room":"hilltop-villa","view":"celestial-cloud-sea","params":"lights=1&seat=seat.terrace-sofa-pool-1&hour=18.4&yaw=28&pitch=-5&fov=67&sunsetAzimuth=28"},
+  {"id":"tidal-veranda","title":"Breaking Waves","room":"tidal-veranda","view":"tropical-shallow-bay","params":"seat=banquette-far&yaw=-48&pitch=-5&fov=64&hour=10.3&surf=1&sunsetAzimuth=42"},
+  {"id":"shallow-bay-lighthouse","title":"Shallow Bay Lighthouse","room":"lighthouse-lantern-room","view":"tropical-shallow-bay","params":"seat=seat.window-bench&yaw=-14&pitch=5&fov=71&hour=18.41&ev=.35&lights=1&sunsetAzimuth=-161","coverParams":"pos=37,19,33&yaw=110&pitch=-4.9&fov=68&hour=5.78"},
+  {"id":"cloud-promenade","title":"Endless Colonnade","room":"cloud-promenade-terrace","view":"celestial-cloud-sea","params":"seat=seat.terrace-cloud-bench&yaw=-6&pitch=3&hour=18.27&lights=1&fov=64&sunsetAzimuth=-15"},
+  {"id":"starry-night","title":"Under the Milky Way","room":"horizon-atelier","view":"tropical-shallow-bay","params":"lights=1&seat=terrace-lounge&pos=-1.84,.2,2.96&yaw=1&pitch=9&fov=68&sky=galaxy&hour=0&control.hearth-fire=off&sunsetAzimuth=-6"},
+  {"id":"orbit","title":"Low Earth Orbit","room":"free-capsule","view":"low-orbit-earth","params":"seat=view-seat&yaw=-19&pitch=8&fov=65"},
+  {"id":"event-horizon","title":"Event Horizon: Ring","room":"horizon-atelier","view":"black-hole-ring","params":"seat=terrace-lounge&pos=-1.89,.2,2.72&yaw=6.88&pitch=2.2&lights=1&ev=.46&control.hearth-fire=off"}
+]
